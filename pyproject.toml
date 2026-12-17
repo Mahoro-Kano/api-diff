@@ -29,10 +29,10 @@ classifiers = [
 dependencies = []
 
 [project.urls]
-Homepage = "https://github.com/api-diff/api-diff"
-Repository = "https://github.com/api-diff/api-diff"
-Issues = "https://github.com/api-diff/api-diff/issues"
-Changelog = "https://github.com/api-diff/api-diff/blob/main/CHANGELOG.md"
+Homepage = "https://github.com/Mahoro-Kano/api-diff"
+Repository = "https://github.com/Mahoro-Kano/api-diff"
+Issues = "https://github.com/Mahoro-Kano/api-diff/issues"
+Changelog = "https://github.com/Mahoro-Kano/api-diff/blob/main/CHANGELOG.md"
 
 [project.scripts]
 api-diff = "api_diff.cli:main"

@@ -7,7 +7,7 @@ Thanks for your interest in contributing! Bug reports, feature requests and pull
 `api-diff` uses **only the Python standard library** (Python 3.9+). No third-party runtime dependencies are allowed.
 
 ```bash
-git clone https://github.com/api-diff/api-diff.git
+git clone https://github.com/Mahoro-Kano/api-diff.git
 cd api-diff
 python -m venv .venv
 source .venv/bin/activate

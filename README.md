@@ -30,7 +30,7 @@ pip install api-diff
 Or from source:
 
 ```bash
-git clone https://github.com/api-diff/api-diff.git
+git clone https://github.com/Mahoro-Kano/api-diff.git
 cd api-diff
 pip install .
 ```
