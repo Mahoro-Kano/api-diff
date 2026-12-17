@@ -1,0 +1,27 @@
+{
+  "request_id": "req_91ab7",
+  "page": 1,
+  "total": "2",
+  "items": [
+    {
+      "id": "101",
+      "name": "Mochi",
+      "price": 21.5,
+      "in_stock": 1,
+      "tags": ["cat", "cute", "new"],
+      "owner": { "id": 7, "verified": true },
+      "sku": "CAT-101"
+    },
+    {
+      "id": "102",
+      "name": null,
+      "price": 5,
+      "in_stock": 0,
+      "tags": ["dog"],
+      "owner": { "id": 8, "verified": false },
+      "sku": "DOG-102"
+    }
+  ],
+  "meta": { "currency": "USD", "generated_at": "2026-12-17T10:00:00Z", "region": "eu" },
+  "next_cursor": null
+}

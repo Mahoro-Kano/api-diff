@@ -1,0 +1,61 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest]
+        python-version: ["3.9", "3.10", "3.11", "3.12", "3.13"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
+        env:
+          PYTHONPATH: src
+
+      - name: CLI smoke tests (examples)
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m api_diff --version
+          for fmt in text markdown json; do
+            python -m api_diff spec examples/openapi_v1.json examples/openapi_v2.json --format "$fmt" --no-color
+            python -m api_diff response examples/response_v1.json examples/response_v2.json --format "$fmt" --no-color
+          done
+          python -m api_diff spec examples/openapi_v1.json examples/openapi_v2.json --format json | python -c "import json,sys; json.load(sys.stdin)"
+
+      - name: Verify --fail-on-breaking exit codes
+        env:
+          PYTHONPATH: src
+        run: |
+          set +e
+          python -m api_diff spec examples/openapi_v1.json examples/openapi_v2.json --fail-on-breaking > /dev/null
+          test $? -eq 1 || { echo "expected exit 1 for breaking spec change"; exit 1; }
+          python -m api_diff response examples/response_v1.json examples/response_v2.json --fail-on-breaking > /dev/null
+          test $? -eq 1 || { echo "expected exit 1 for breaking response change"; exit 1; }
+          python -m api_diff spec examples/openapi_v1.json examples/openapi_v1.json --fail-on-breaking > /dev/null
+          test $? -eq 0 || { echo "expected exit 0 for identical specs"; exit 1; }
+          python -m api_diff response examples/response_v1.json examples/response_v1.json --fail-on-breaking > /dev/null
+          test $? -eq 0 || { echo "expected exit 0 for identical responses"; exit 1; }
+          python -m api_diff spec does-not-exist.json examples/openapi_v1.json > /dev/null 2>&1
+          test $? -eq 2 || { echo "expected exit 2 for missing file"; exit 1; }
+          echo "exit codes OK"
+
+      - name: Install package and check console script
+        run: |
+          python -m pip install .
+          api-diff --version

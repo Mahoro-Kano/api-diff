@@ -1,0 +1,133 @@
+{
+  "openapi": "3.0.3",
+  "info": { "title": "Pet Store API", "version": "2.0.0" },
+  "servers": [{ "url": "https://api.example.com/v2" }],
+  "security": [{ "apiKey": [] }],
+  "paths": {
+    "/pets": {
+      "get": {
+        "operationId": "listPets",
+        "summary": "List pets",
+        "parameters": [
+          { "name": "limit", "in": "query", "schema": { "type": "integer", "minimum": 1, "maximum": 50 } },
+          { "name": "status", "in": "query", "schema": { "type": "string", "enum": ["available", "sold"] } },
+          { "name": "cursor", "in": "query", "required": true, "schema": { "type": "string" } },
+          { "name": "X-Request-Id", "in": "header", "deprecated": true, "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": {
+            "description": "A list of pets",
+            "content": {
+              "application/json": {
+                "schema": { "type": "array", "items": { "$ref": "#/components/schemas/Pet" } }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "createPet",
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": { "$ref": "#/components/schemas/NewPet" } } }
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Pet" } } }
+          },
+          "422": { "description": "Unprocessable entity" }
+        }
+      }
+    },
+    "/pets/{petId}": {
+      "parameters": [
+        { "name": "petId", "in": "path", "required": true, "schema": { "type": "string" } }
+      ],
+      "get": {
+        "operationId": "getPet",
+        "deprecated": true,
+        "responses": {
+          "200": {
+            "description": "A pet",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Pet" } } }
+          },
+          "404": { "description": "Not found" }
+        }
+      },
+      "delete": {
+        "operationId": "deletePet",
+        "security": [{ "oauth": ["pets:write", "pets:admin"] }],
+        "responses": { "204": { "description": "Deleted" } }
+      }
+    },
+    "/categories": {
+      "get": {
+        "operationId": "listCategories",
+        "responses": {
+          "200": {
+            "description": "Categories",
+            "content": {
+              "application/json": {
+                "schema": { "type": "array", "items": { "$ref": "#/components/schemas/Category" } }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "operationId": "health",
+        "security": [],
+        "responses": { "200": { "description": "OK" } }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "apiKey": { "type": "apiKey", "in": "query", "name": "api_key" },
+      "oauth": {
+        "type": "oauth2",
+        "flows": {
+          "clientCredentials": {
+            "tokenUrl": "https://auth.example.com/token",
+            "scopes": { "pets:read": "Read pets", "pets:write": "Modify pets", "pets:admin": "Admin" }
+          }
+        }
+      }
+    },
+    "schemas": {
+      "Pet": {
+        "type": "object",
+        "required": ["id", "status"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string", "nullable": true },
+          "status": { "type": "string", "enum": ["available", "pending", "sold"] },
+          "category": { "$ref": "#/components/schemas/Category" },
+          "createdAt": { "type": "string", "format": "date-time" }
+        }
+      },
+      "NewPet": {
+        "type": "object",
+        "required": ["name", "tag", "ownerId"],
+        "properties": {
+          "name": { "type": "string", "maxLength": 30 },
+          "tag": { "type": "string" },
+          "age": { "type": "integer" },
+          "ownerId": { "type": "string" },
+          "notes": { "type": "string" }
+        }
+      },
+      "Category": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer" },
+          "name": { "type": "string" },
+          "parent": { "$ref": "#/components/schemas/Category" }
+        }
+      }
+    }
+  }
+}

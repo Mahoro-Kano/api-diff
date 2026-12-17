@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "api-diff"
+version = "0.1.0"
+description = "Detect breaking changes between OpenAPI/Swagger specs and JSON API responses - zero dependencies."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "api-diff contributors" }]
+keywords = ["openapi", "swagger", "api", "breaking-changes", "diff", "cli", "ci"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Quality Assurance",
+    "Topic :: Software Development :: Testing",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/api-diff/api-diff"
+Repository = "https://github.com/api-diff/api-diff"
+Issues = "https://github.com/api-diff/api-diff/issues"
+Changelog = "https://github.com/api-diff/api-diff/blob/main/CHANGELOG.md"
+
+[project.scripts]
+api-diff = "api_diff.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

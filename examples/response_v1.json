@@ -1,0 +1,24 @@
+{
+  "request_id": "req_8f2c1",
+  "page": 1,
+  "total": 2,
+  "items": [
+    {
+      "id": 101,
+      "name": "Mochi",
+      "price": 19.99,
+      "in_stock": true,
+      "tags": ["cat", "cute"],
+      "owner": { "id": 7, "email": "owner@example.com", "verified": true }
+    },
+    {
+      "id": 102,
+      "name": "Pixel",
+      "price": 5,
+      "in_stock": false,
+      "tags": ["dog"],
+      "owner": { "id": 8, "email": "pixel@example.com", "verified": false }
+    }
+  ],
+  "meta": { "currency": "USD", "generated_at": "2026-12-01T10:00:00Z" }
+}
